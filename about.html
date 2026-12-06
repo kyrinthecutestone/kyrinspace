@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Kyrin - MySpace Profile</title>
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --bg-deep: #070e1a;
+    --bg-mid: #0c192e;
+    --surface: #10203b;
+    --surface-alt: #0b1629;
+    --border-main: #234373;
+    --border-soft: #1a3257;
+    --blue-bright: #4da6ff;
+    --blue-sky: #7cc0ff;
+    --hd-primary-top: #2878cc;
+    --hd-primary-bot: #134885;
+    --hd-primary-line: #0a2b52;
+    --hd-secondary-top: #1a5699;
+    --hd-secondary-bot: #0e325c;
+    --hd-secondary-line: #071d38;
+    --text-main: #e4eefc;
+    --text-muted: #8ea9cc;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-main);
+    background-color: var(--bg-deep);
+    background-image:
+      radial-gradient(circle at 18% 0%, rgba(45, 136, 235, 0.24), transparent 45%),
+      radial-gradient(circle at 85% 12%, rgba(16, 86, 175, 0.26), transparent 45%),
+      linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+  }
+
+  .ms-topnav {
+    background: linear-gradient(180deg, #1f5fa6 0%, #0e3361 100%);
+    border-bottom: 1px solid #071b36;
+    padding: 6px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ms-logo {
+    font-weight: bold;
+    font-size: 15px;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+  }
+
+  .ms-logo span {
+    color: var(--blue-bright);
+  }
+
+  .ms-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 10px;
+    color: #cfe3f7;
+  }
+
+  .ms-links a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(120, 190, 255, 0.14);
+    border: 1px solid rgba(145, 205, 255, 0.22);
+  }
+
+  .ms-links a:hover,
+  .ms-links a.current {
+    background: rgba(77, 166, 255, 0.34);
+    border-color: rgba(165, 215, 255, 0.55);
+  }
+
+  .ms-page {
+    max-width: 820px;
+    margin: 14px auto 28px auto;
+    padding: 0 10px;
+  }
+
+  .status-banner {
+    background: linear-gradient(180deg, #162d52 0%, #0c1930 100%);
+    border: 1px solid var(--border-main);
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 6px 18px rgba(3, 10, 24, 0.55);
+  }
+
+  .status-banner h1 {
+    margin: 0 0 3px 0;
+    font-size: 16px;
+    color: #ffffff;
+  }
+
+  .status-banner p {
+    margin: 0;
+    color: #b7cde9;
+  }
+
+  .back-btn {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(180deg, #52a4ff 0%, #1e6bc9 100%);
+    border: 1px solid #114382;
+    border-radius: 3px;
+    padding: 5px 10px;
+  }
+
+  .back-btn:hover {
+    filter: brightness(1.12);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  @media (max-width: 720px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ms-box {
+    background: var(--surface);
+    border: 1px solid var(--border-main);
+    border-radius: 6px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(3, 10, 24, 0.55);
+  }
+
+  .ms-box-hd {
+    background: linear-gradient(180deg, var(--hd-primary-top) 0%, var(--hd-primary-bot) 100%);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 5px 9px;
+    border-bottom: 1px solid var(--hd-primary-line);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
+  }
+
+  .ms-box-hd.alt {
+    background: linear-gradient(180deg, var(--hd-secondary-top) 0%, var(--hd-secondary-bot) 100%);
+    border-bottom: 1px solid var(--hd-secondary-line);
+  }
+
+  .ms-box-bd {
+    padding: 10px;
+  }
+
+  .avatar-large {
+    width: 100%;
+    max-width: 180px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 2px solid var(--blue-bright);
+    border-radius: 4px;
+    display: block;
+    margin: 0 auto 8px auto;
+  }
+
+  .details-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  .details-table td {
+    padding: 5px 7px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+
+  .details-table td:first-child {
+    width: 96px;
+    font-weight: bold;
+    color: var(--blue-sky);
+    background: var(--surface-alt);
+  }
+
+  .sub-hd {
+    font-weight: bold;
+    color: var(--blue-sky);
+    margin: 0 0 4px 0;
+    font-size: 11px;
+  }
+
+  .about-p {
+    margin: 0 0 11px 0;
+    color: var(--text-main);
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tag {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-soft);
+    border-radius: 3px;
+    padding: 3px 7px;
+    font-size: 10px;
+    color: var(--blue-sky);
+  }
+</style>
+</head>
+<body>
+  <nav class="ms-topnav">
+    <div class="ms-logo">My<span>Space</span>.com</div>
+    <div class="ms-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="current">About</a>
+      <a href="index.html#friends">Friends</a>
+      <a href="index.html#comments">Comments</a>
+    </div>
+  </nav>
+
+  <div class="ms-page">
+    <div class="status-banner">
+      <div>
+        <h1>About Kyrin (kyrinthecutest)</h1>
+        <p>Extended profile, hardware projects, OS setups &amp; interests.</p>
+      </div>
+      <a href="index.html" class="back-btn">&larr; Back to Profile</a>
+    </div>
+
+    <div class="about-grid">
+      <!-- Left Sidebar -->
+      <div>
+        <div class="ms-box">
+          <div class="ms-box-hd">Profile Snapshot</div>
+          <div class="ms-box-bd" style="text-align:center;">
+            <img src="Ryo.jpg" alt="Kyrin" class="avatar-large">
+            <div style="color:#c7d9f2;"><strong>Essex, United Kingdom</strong></div>
+            <div style="color:#8ea9cc;font-size:10px;">18 &bull; Tinkering &amp; Retro Tech</div>
+          </div>
+        </div>
+
+        <div class="ms-box">
+          <div class="ms-box-hd alt">Quick Facts</div>
+          <div class="ms-box-bd" style="padding:0;">
+            <table class="details-table">
+              <tr>
+                <td>Status</td>
+                <td>Building &amp; testing setups</td>
+              </tr>
+              <tr>
+                <td>Primary OS</td>
+                <td>Windows 7</td>
+              </tr>
+              <tr>
+                <td>Focus</td>
+                <td>Hardware, Linux/BSD, Python, Web</td>
+              </tr>
+              <tr>
+                <td>Vibe</td>
+                <td>Zero-bloat, hand-coded, DIY</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Main Content -->
+      <div>
+        <div class="ms-box">
+          <div class="ms-box-hd">Who I Am</div>
+          <div class="ms-box-bd">
+            <div class="sub-hd">Background &amp; Mindset</div>
+            <p class="about-p">
+              I'm Kyrin—I spend most of my spare time taking apart, fixing, and tuning older laptops and desktops, running lightweight Linux and Unix-like setups, and building small self-hosted or static web projects without heavy modern bloat.
+            </p>
+            <div class="sub-hd">Why This Site Looks Like 2008</div>
+            <p class="about-p" style="margin-bottom:0;">
+              Modern personal sites feel sterile and over-engineered. Hand-coding plain HTML, CSS, and vanilla JavaScript keeps things fast, self-contained, and way closer to the classic late-2000s internet era.
+            </p>
+          </div>
+        </div>
+
+        <div class="ms-box">
+          <div class="ms-box-hd alt">Hardware &amp; Tech Stack</div>
+          <div class="ms-box-bd" style="padding:0;">
+            <table class="details-table">
+              <tr>
+                <td>Main Rig</td>
+                <td>Intel Pentium G840 with 4GB Ram currently no graphics card yet but we run Windows 7 in style</td>
+              </tr>
+              <tr>
+                <td>Laptops</td>
+                <td>Dell Vostro as the main &amp; Two Celeron machines running Linux and Windows setups, plus vintage hardware restoration</td>
+              </tr>
+              <tr>
+                <td>Code &amp; Tools</td>
+                <td>HTML5, CSS3, Vanilla JS, Python (JSON/SQLite), GitHub Pages &amp; Cloudflare DNS</td>
+              </tr>
+              <tr>
+                <td>Audio &amp; Media</td>
+                <td>FL Studio beat-making, Audacity cleanup, retro emulation &amp; local media upscaling</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="ms-box">
+          <div class="ms-box-hd">Games, Music &amp; Interests</div>
+          <div class="ms-box-bd">
+            <div class="sub-hd">Interests &amp; Hobbies</div>
+            <div class="tag-list" style="margin-bottom:10px;">
+              <span class="tag">Linux &amp; BSD</span>
+              <span class="tag">Legacy Hardware</span>
+              <span class="tag">Touhou Project</span>
+              <span class="tag">GTA IV / BeamNG</span>
+              <span class="tag">Train Sim</span>
+              <span class="tag">Eurodance &amp; Happy Hardcore</span>
+              <span class="tag">2nd-Gen K-Pop</span>
+              <span class="tag">Cycling &amp; Mechanics</span>
+            </div>
+            <div class="sub-hd">Always Down To Talk About</div>
+            <p class="about-p" style="margin-bottom:0;">
+              Custom OS tweaks, weird hardware mods, retro PC/console games, classic British trains, or 2000s web nostalgia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

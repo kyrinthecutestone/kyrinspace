@@ -1,417 +1,870 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kyrin's Space // kyrinakarchi.dpdns.org</title>
-    <style>
-        /* Classic Tiled Background & Retro Fonts */
-        body {
-            background-color: #0d0d11;
-            background-image: 
-                radial-gradient(#1f1f2e 15%, transparent 16%),
-                radial-gradient(#151522 15%, transparent 16%);
-            background-size: 20px 20px;
-            background-position: 0 0, 10px 10px;
-            color: #d1d5db;
-            font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
-            font-size: 12px;
-            margin: 0;
-            padding: 20px 10px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kyrin - MySpace Profile</title>
+<style>
+  * { box-sizing: border-box; }
 
-        a {
-            color: #ff6699;
-            text-decoration: none;
-            font-weight: bold;
-        }
+  :root {
+    --bg-deep: #070e1a;
+    --bg-mid: #0c192e;
+    --surface: #10203b;
+    --surface-alt: #0b1629;
+    --border-main: #234373;
+    --border-soft: #1a3257;
+    --blue-bright: #4da6ff;
+    --blue-sky: #7cc0ff;
+    --blue-accent: #1d6fd1;
+    --hd-primary-top: #2878cc;
+    --hd-primary-bot: #134885;
+    --hd-primary-line: #0a2b52;
+    --hd-secondary-top: #1a5699;
+    --hd-secondary-bot: #0e325c;
+    --hd-secondary-line: #071d38;
+    --text-main: #e4eefc;
+    --text-muted: #8ea9cc;
+  }
 
-        a:hover {
-            color: #ffffff;
-            text-decoration: underline;
-            background-color: #ff0055;
-        }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--text-main);
+    background-color: var(--bg-deep);
+    background-image:
+      radial-gradient(circle at 18% 0%, rgba(45, 136, 235, 0.24), transparent 45%),
+      radial-gradient(circle at 85% 12%, rgba(16, 86, 175, 0.26), transparent 45%),
+      linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+  }
 
-        /* Profile Main Container */
-        .myspace-container {
-            width: 800px;
-            margin: 0 auto;
-            background-color: #050508;
-            border: 3px double #ff0055;
-            padding: 15px;
-            box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
-        }
+  /* Top 2008 MySpace navigation bar */
+  .ms-topnav {
+    background: linear-gradient(180deg, #1f5fa6 0%, #0e3361 100%);
+    border-bottom: 1px solid #071b36;
+    padding: 6px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
 
-        /* Top Header & Marquee Banner */
-        .profile-header {
-            text-align: center;
-            border-bottom: 2px dashed #33334d;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-        }
+  .ms-logo {
+    font-weight: bold;
+    font-size: 15px;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+  }
 
-        .profile-title {
-            font-size: 26px;
-            color: #ff3385;
-            text-shadow: 2px 2px #550022;
-            margin: 5px 0;
-        }
+  .ms-logo span {
+    color: var(--blue-bright);
+  }
 
-        .marquee-container {
-            background: #1a000c;
-            border: 1px solid #ff0055;
-            color: #00ffcc;
-            font-family: "Courier New", monospace;
-            padding: 4px;
-            font-size: 11px;
-            margin-bottom: 15px;
-        }
+  .ms-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 10px;
+    color: #cfe3f7;
+  }
 
-        /* Two-Column MySpace Grid */
-        .profile-grid {
-            display: flex;
-            gap: 15px;
-        }
+  .ms-links a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(120, 190, 255, 0.14);
+    border: 1px solid rgba(145, 205, 255, 0.22);
+  }
 
-        .left-col {
-            width: 320px;
-        }
+  .ms-links a:hover {
+    background: rgba(77, 166, 255, 0.34);
+    border-color: rgba(165, 215, 255, 0.45);
+  }
 
-        .right-col {
-            width: 445px;
-        }
+  .ms-page {
+    max-width: 820px;
+    margin: 14px auto 28px auto;
+    padding: 0 10px;
+  }
 
-        /* Section Boxes */
-        .box {
-            background-color: #12121c;
-            border: 2px solid #2a2a3d;
-            margin-bottom: 15px;
-            padding: 8px;
-        }
+  /* Classic 2008 2-column profile grid */
+  .ms-grid {
+    display: grid;
+    grid-template-columns: 275px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
 
-        .box-title {
-            background: linear-gradient(90deg, #ff0055, #800033);
-            color: #ffffff;
-            font-weight: bold;
-            padding: 4px 8px;
-            font-size: 12px;
-            letter-spacing: 1px;
-            margin: -8px -8px 8px -8px;
-            border-bottom: 1px solid #ff6699;
-        }
+  @media (max-width: 720px) {
+    .ms-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 
-        /* Profile Photo & Status */
-        .avatar-box {
-            text-align: center;
-        }
+  .ms-box {
+    background: var(--surface);
+    border: 1px solid var(--border-main);
+    border-radius: 6px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(3, 10, 24, 0.55);
+  }
 
-        .avatar-img {
-            width: 170px;
-            border: 2px solid #ff0055;
-            padding: 3px;
-            background: #000;
-        }
+  .ms-box-hd {
+    background: linear-gradient(180deg, var(--hd-primary-top) 0%, var(--hd-primary-bot) 100%);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 5px 9px;
+    border-bottom: 1px solid var(--hd-primary-line);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
+  }
 
-        .mood-status {
-            margin-top: 8px;
-            font-style: italic;
-            color: #ff99c2;
-        }
+  .ms-box-hd.alt {
+    background: linear-gradient(180deg, var(--hd-secondary-top) 0%, var(--hd-secondary-bot) 100%);
+    border-bottom: 1px solid var(--hd-secondary-line);
+  }
 
-        /* Table Data (Interests & System Specs) */
-        table.profile-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
+  .ms-box-bd {
+    padding: 10px;
+  }
 
-        table.profile-table td {
-            padding: 5px;
-            border: 1px solid #222233;
-            vertical-align: top;
-        }
+  .profile-top {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
 
-        table.profile-table td.label {
-            background-color: #1a1a28;
-            color: #ff6699;
-            font-weight: bold;
-            width: 35%;
-        }
+  .profile-pic {
+    width: 104px;
+    height: 104px;
+    object-fit: cover;
+    border: 2px solid var(--blue-bright);
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
 
-        /* Retro MP3 Player */
-        .mp3-player {
-            background: #000;
-            border: 2px solid #00ffcc;
-            padding: 8px;
-            margin-bottom: 15px;
-            text-align: center;
-        }
+  .profile-meta div {
+    margin-bottom: 3px;
+    color: #c7d9f2;
+  }
 
-        .player-display {
-            background: #002b22;
-            color: #00ffcc;
-            font-family: "Courier New", monospace;
-            padding: 6px;
-            font-size: 11px;
-            border: 1px inset #005544;
-            margin-bottom: 6px;
-        }
+  .online-pill {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #bfe4ff;
+    background: rgba(34, 130, 224, 0.24);
+    border: 1px solid #4ba3f5;
+    border-radius: 3px;
+  }
 
-        .player-btn {
-            background: #333;
-            color: #fff;
-            border: 1px solid #666;
-            padding: 2px 8px;
-            font-size: 10px;
-            cursor: pointer;
-        }
+  .online-pill.blocked {
+    color: #ffd1dc;
+    background: rgba(175, 38, 72, 0.28);
+    border-color: #e05275;
+  }
 
-        /* Top Friends Grid (3 Friends Layout) */
-        .top8-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            text-align: center;
-        }
+  /* Functional Contacting Kyrin grid */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
 
-        .friend-card {
-            background: #0a0a10;
-            border: 1px solid #262636;
-            padding: 4px;
-        }
+  .contact-btn, .contact-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+    text-decoration: none;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 10px;
+    padding: 5px 6px;
+    border: 1px solid var(--border-soft);
+    border-radius: 3px;
+    background: var(--surface-alt);
+    color: var(--blue-sky);
+    cursor: pointer;
+  }
 
-        .friend-img-placeholder {
-            width: 100%;
-            height: 90px;
-            background-color: #1a1a24;
-            border: 1px dashed #ff0055;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ff99c2;
-            font-size: 10px;
-        }
+  .contact-btn:hover, .contact-link:hover {
+    background: #142a4d;
+    border-color: var(--blue-bright);
+    color: #ffffff;
+  }
 
-        .friend-card img {
-            width: 100%;
-            height: 90px;
-            object-fit: cover;
-            border: 1px solid #ff0055;
-        }
+  .contact-btn.active {
+    background: rgba(45, 136, 235, 0.25);
+    border-color: var(--blue-bright);
+    color: #ffffff;
+    font-weight: bold;
+  }
 
-        .friend-name {
-            font-size: 11px;
-            margin-top: 4px;
-            font-weight: bold;
-        }
+  .contact-btn.danger-active {
+    background: rgba(175, 38, 72, 0.28);
+    border-color: #e05275;
+    color: #ffd6e0;
+    font-weight: bold;
+  }
 
-        /* Comments Section */
-        .comment-item {
-            background: #0a0a12;
-            border: 1px solid #1f1f2e;
-            padding: 6px;
-            margin-bottom: 8px;
-        }
+  .contact-status {
+    margin-top: 6px;
+    padding: 5px 7px;
+    border-radius: 3px;
+    background: #081222;
+    border: 1px solid var(--border-soft);
+    font-size: 10px;
+    color: var(--text-muted);
+    min-height: 24px;
+  }
 
-        .comment-header {
-            color: #00ffcc;
-            font-size: 10px;
-            margin-bottom: 4px;
-        }
-    </style>
+  .url-strip {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 10px;
+    color: var(--text-muted);
+    word-break: break-all;
+  }
+
+  .details-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  .details-table td {
+    padding: 5px 7px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+
+  .details-table td:first-child {
+    width: 92px;
+    font-weight: bold;
+    color: var(--blue-sky);
+    background: var(--surface-alt);
+  }
+
+  /* Right column 2008 banner & player */
+  .status-banner {
+    background: linear-gradient(180deg, #162d52 0%, #0c1930 100%);
+    border: 1px solid var(--border-main);
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(3, 10, 24, 0.55);
+  }
+
+  .status-banner h1 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    color: #ffffff;
+  }
+
+  .status-banner p {
+    margin: 0;
+    color: #b7cde9;
+  }
+
+  .player-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    padding: 8px 10px;
+  }
+
+  .player-title {
+    font-weight: bold;
+    color: var(--blue-sky);
+  }
+
+  .ms-btn {
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(180deg, #3c8ce7 0%, #17539c 100%);
+    border: 1px solid #0e386e;
+    border-radius: 3px;
+    padding: 4px 9px;
+    cursor: pointer;
+  }
+
+  .ms-btn.bright {
+    background: linear-gradient(180deg, #52a4ff 0%, #1e6bc9 100%);
+    border-color: #114382;
+  }
+
+  .ms-btn.subtle {
+    background: #132645;
+    border-color: var(--border-main);
+    color: var(--blue-sky);
+  }
+
+  .ms-btn:hover {
+    filter: brightness(1.12);
+  }
+
+  .blurbs-sub {
+    font-weight: bold;
+    color: var(--blue-sky);
+    margin: 0 0 3px 0;
+    font-size: 11px;
+  }
+
+  .blurbs-text {
+    margin: 0 0 10px 0;
+    color: var(--text-main);
+  }
+
+  .friends-count {
+    font-weight: bold;
+    color: var(--blue-sky);
+    margin-bottom: 8px;
+  }
+
+  .friends-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(100px, 145px));
+    gap: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .friends-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .friend-card {
+    text-align: center;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    padding: 7px;
+  }
+
+  .friend-card img {
+    width: 92px;
+    height: 92px;
+    object-fit: cover;
+    border: 1px solid #3c69a8;
+    border-radius: 3px;
+    display: block;
+    margin: 0 auto 5px auto;
+  }
+
+  .friend-name {
+    font-weight: bold;
+    color: var(--blue-sky);
+  }
+
+  .comment-item {
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    background: var(--surface-alt);
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+
+  .comment-hd {
+    font-weight: bold;
+    color: var(--blue-sky);
+    margin-bottom: 4px;
+    font-size: 10px;
+  }
+
+  .comment-form {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .comment-input, .ms-select {
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 11px;
+    padding: 5px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--border-main);
+    background: #07101f;
+    color: #ffffff;
+  }
+
+  .comment-input {
+    flex: 1;
+  }
+
+  /* Interactive Action Panel (Send Message / Rank User) */
+  .action-panel {
+    display: none;
+    margin-bottom: 14px;
+  }
+
+  .action-panel.open {
+    display: block;
+  }
+
+  .panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .msg-box {
+    max-height: 170px;
+    overflow-y: auto;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+
+  .msg-entry {
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+
+  .msg-entry strong {
+    color: var(--blue-sky);
+  }
+
+  .rank-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+</style>
 </head>
 <body>
+  <nav class="ms-topnav">
+    <div class="ms-logo">My<span>Space</span>.com</div>
+    <div class="ms-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="#friends">Friends</a>
+      <a href="#comments">Comments</a>
+    </div>
+  </nav>
 
-    <div class="myspace-container">
-        
-        <!-- Header -->
-        <div class="profile-header">
-            <h1 class="profile-title">Kyrin Akarchi (kyrinthecutest)</h1>
-            <div>"Tinkering with legacy hardware & custom POSIX environments since day one."</div>
-        </div>
-
-        <!-- Marquee Ticker -->
-        <div class="marquee-container">
-            <marquee scrollamount="4">::: WELCOME TO MY CORNER OF THE WEB ::: HOSTED VIA CLOUDFLARE VIA KYRINAKARCHI.DPDNS.ORG ::: NO BLOAT, NO FRAMEWORKS :::</marquee>
-        </div>
-
-        <div class="profile-grid">
-            
-            <!-- LEFT COLUMN -->
-            <div class="left-col">
-                
-                <!-- Avatar & Status Box -->
-                <div class="box avatar-box">
-                    <div class="box-title">KYRIN</div>
-                    <img src="Ryo.jpg" alt="Profile Picture" class="avatar-img">
-                    <div class="mood-status">
-                        <strong>Mood:</strong> Compiling Kernels 🛠️<br>
-                        <strong>Status:</strong> Online
-                    </div>
-                    <br>
-                    <div style="font-size: 11px;">
-                        Genderfluid / 18<br>
-                        Essex, UNITED KINGDOM
-                    </div>
-                </div>
-
-                <!-- Contact Box -->
-                <div class="box">
-                    <div class="box-title">CONTACT KYRIN</div>
-                    <table style="width: 100%; text-align: center; font-size: 11px;">
-                        <tr>
-                            <td><a href="mailto:kyrin@kyrinakarchi.dpdns.org">Send Message</a></td>
-                            <td><a href="https://discord.com/users/1428177248237649950">Add to Friends</a></td>
-                        </tr>
-                        <tr>
-                            <td><a href="https://youtube.com/@kyrinthecutest" target="_blank">View YouTube</a></td>
-                            <td><a href="https://github.com/kyrinthecutestone">GitHub</a></td>
-                        </tr>
-                    </table>
-                </div>
-
-                <!-- System Hardware Table -->
-                <div class="box" id="specs">
-                    <div class="box-title">PRIMARY RIG SPECS</div>
-                    <table class="profile-table">
-                        <tr>
-                            <td class="label">OS</td>
-                            <td>Windows 11 Pro for Workstations</td>
-                        </tr>
-                        <tr>
-                            <td class="label">CPU</td>
-                            <td>AMD Ryzen 5 3600</td>
-                        </tr>
-                        <tr>
-                            <td class="label">GPU</td>
-                            <td>NVIDIA RTX 2060</td>
-                        </tr>
-                        <tr>
-                            <td class="label">RAM</td>
-                            <td>32GB DDR4 Corsair</td>
-                        </tr>
-                        <tr>
-                            <td class="label">Secondary</td>
-                            <td>Dell Vostro (Windows 10)</td>
-                        </tr>
-                    </table>
-                </div>
-
-            </div>
-
-            <!-- RIGHT COLUMN -->
-            <div class="right-col">
-                
-                <!-- Working MP3 Player -->
-                <div class="mp3-player">
-                    <div class="player-display" id="song-title">
-                        ♫ NOW PLAYING: jump.mp3
-                    </div>
-                    
-                    <audio id="retro-audio" src="jump.mp3" preload="metadata"></audio>
-                    
-                    <button class="player-btn" onclick="playAudio()">▶ PLAY</button>
-                    <button class="player-btn" onclick="pauseAudio()">❚❚ PAUSE</button>
-                    <button class="player-btn" onclick="stopAudio()">◼ STOP</button>
-                </div>
-
-                <!-- About / Bio Section -->
-                <div class="box">
-                    <div class="box-title">ABOUT ME</div>
-                    <p>Building custom Linux environments, resurrecting old laptops, and avoiding modern web bloat at all costs.</p>
-                    <p>I focus on low-level OS tweaking, terminal workflows, dual-boot configurations, and managing custom hardware setups. If it can be stripped down, optimized, or forced to run on legacy specs, I'm probably working on it.</p>
-                </div>
-
-                <!-- Interests Box -->
-                <div class="box">
-                    <div class="box-title">KYRIN'S INTERESTS</div>
-                    <table class="profile-table">
-                        <tr>
-                            <td class="label">General</td>
-                            <td>Custom PC building, Linux kernel tweaking, retro hardware, shell scripting</td>
-                        </tr>
-                        <tr>
-                            <td class="label">Gaming</td>
-                            <td>BeamNG.drive (VR), GTA IV, Train Sim World, Minecraft, OpenRA, Touhou</td>
-                        </tr>
-                        <tr>
-                            <td class="label">Music</td>
-                            <td>90s/2000s Eurodance, Italo Dance, J-POP, Trance</td>
-                        </tr>
-                    </table>
-                </div>
-
-                <!-- Friends Section (3 Friends Grid) -->
-                <div class="box" id="friends">
-                    <div class="box-title">KYRIN'S FRIENDS (3)</div>
-                    <div class="top8-grid">
-                        
-                        <!-- Friend 1 Slot -->
-                        <div class="friend-card">
-                            <img src="kye.jpg" alt="Friend 1 Image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="friend-img-placeholder" style="display: none;">[ Friend 1 Img ]</div>
-                            <div class="friend-name">Sheldone</div>
-                        </div>
-
-                        <!-- Friend 2 Slot -->
-                        <div class="friend-card">
-                            <img src="raine.jpg" alt="Friend 2 Image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="friend-img-placeholder" style="display: none;">[ Friend 2 Img ]</div>
-                            <div class="friend-name">Raine</div>
-                        </div>
-
-                        <!-- Friend 3 Slot -->
-                        <div class="friend-card">
-                            <img src="alesha.jpg" alt="Friend 3 Image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="friend-img-placeholder" style="display: none;">[ Friend 3 Img ]</div>
-                            <div class="friend-name">Alesha</div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Comments Section (Placeholders) -->
-                <div class="box" id="comments">
-                    <div class="box-title">FRIEND COMMENTS</div>
-                    
-                    <!-- Comment Template 1 -->
-                    <div class="comment-item">
-                        <div class="comment-header">Kyrin wrote at 3:00 AM:</div>
-                        <div>"subscribe to my youtube..."</div>
-                    </div>
-
-                    <!-- Comment Template 2 -->
-                    <div class="comment-item">
-                        <div class="comment-header">Kyrin  wrote at 16:30 PM:</div>
-                        <div>"kye marry me already"</div>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-
+  <div class="ms-page" id="top">
+    <div class="status-banner">
+      <h1>Kyrin (kyrinthecutest)</h1>
+      <p>"Tinkering with legacy hardware, custom OS setups, and zero-bloat web pages."</p>
     </div>
 
-    <!-- MP3 Player Logic -->
-    <script>
-        const audio = document.getElementById('retro-audio');
-        const title = document.getElementById('song-title');
+    <div class="ms-grid">
+      <!-- Left Column: Avatar, Contact Box, Profile Details -->
+      <div>
+        <div class="ms-box">
+          <div class="ms-box-hd">Kyrin</div>
+          <div class="ms-box-bd">
+            <div class="profile-top">
+              <img src="Ryo.jpg" alt="Kyrin profile picture" class="profile-pic">
+              <div class="profile-meta">
+                <div><strong>Mood:</strong> Compiling Kernels</div>
+                <div><strong>Location:</strong> Essex, UK</div>
+                <div><strong>Age:</strong> 18</div>
+                <div class="online-pill" id="onlineBadge">ONLINE NOW!</div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        function playAudio() {
-            audio.play();
-            title.style.color = "#00ffcc";
-        }
+        <div class="ms-box">
+          <div class="ms-box-hd alt">Contacting Kyrin</div>
+          <div class="ms-box-bd">
+            <div class="contact-grid">
+              <button type="button" class="contact-btn" id="btnSendMsg">Send Message</button>
+              <a class="contact-link" id="linkDiscord" href="https://discord.com/users/1428177248237649950" target="_blank" rel="noopener noreferrer">Add to Friends</a>
+              <a class="contact-link" id="linkEmail" href="mailto:kyrin@kyrinakarchi.dpdns.org?subject=Instant%20Message%20for%20Kyrin">Instant Message</a>
+              <button type="button" class="contact-btn" id="btnAddFav">Add to Favorites</button>
+              <button type="button" class="contact-btn" id="btnBlock">Block User</button>
+              <button type="button" class="contact-btn" id="btnRank">Rank User</button>
+            </div>
+            <div class="contact-status" id="contactStatus">Ready.</div>
+          </div>
+        </div>
 
-        function pauseAudio() {
-            audio.pause();
-            title.style.color = "#ffcc00";
-        }
+        <div class="ms-box">
+          <div class="ms-box-hd">MySpace URL</div>
+          <div class="ms-box-bd">
+            <div class="url-strip">https://kyrinakarchi.dpdns.org/</div>
+          </div>
+        </div>
 
-        function stopAudio() {
-            audio.pause();
-            audio.currentTime = 0;
-            title.style.color = "#ff5555";
-        }
-    </script>
+        <div class="ms-box">
+          <div class="ms-box-hd alt">Rig &amp; Setup</div>
+          <div class="ms-box-bd" style="padding:0;">
+            <table class="details-table">
+              <tr>
+                <td>Desktop</td>
+                <td>Pentium G840, 4GB Ram</td>
+              </tr>
+              <tr>
+                <td>OS</td>
+                <td>Windows 7</td>
+              </tr>
+              <tr>
+                <td>Laptop</td>
+                <td>Dell Vostro</td>
+              </tr>
+              <tr>
+                <td>Web</td>
+                <td>Hand-coded HTML/CSS/JS</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Contact Panel, Music Player, Blurbs, Friends, Comments -->
+      <div>
+        <!-- Send Message Panel -->
+        <div class="ms-box action-panel" id="panelSendMsg">
+          <div class="ms-box-hd">
+            <div class="panel-top">
+              <span>Send Message to Kyrin</span>
+              <button type="button" class="ms-btn subtle" data-close="panelSendMsg">Close</button>
+            </div>
+          </div>
+          <div class="ms-box-bd">
+            <form id="directMsgForm" class="comment-form" style="margin-top:0;margin-bottom:8px;">
+              <input type="text" class="comment-input" id="directMsgInput" placeholder="Write a direct message..." autocomplete="off">
+              <button type="submit" class="ms-btn bright">Send</button>
+            </form>
+            <div id="directMsgLog" class="msg-box" style="margin-bottom:0;">
+              <div class="msg-entry" style="color:#8ea9cc;">No messages sent in this browser yet.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rank User Panel -->
+        <div class="ms-box action-panel" id="panelRank">
+          <div class="ms-box-hd">
+            <div class="panel-top">
+              <span>Rank Kyrin</span>
+              <button type="button" class="ms-btn subtle" data-close="panelRank">Close</button>
+            </div>
+          </div>
+          <div class="ms-box-bd">
+            <div class="rank-row">
+              <label for="rankSelect"><strong>Select Rank:</strong></label>
+              <select id="rankSelect" class="ms-select">
+                <option value="">-- Choose --</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+              <button type="button" class="ms-btn bright" id="saveRankBtn">Save Rank</button>
+              <span id="rankDisplay" style="color:#7cc0ff;font-weight:bold;">Unranked</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ms-box">
+          <div class="ms-box-hd alt">Kyrin's Music Player</div>
+          <div class="ms-box-bd">
+            <div class="player-bar">
+              <div>
+                <div class="player-title">Now Playing: jump</div>
+                <div style="font-size:10px;color:#8ea9cc;">0:30 MPEG3 audo file</div>
+              </div>
+              <div>
+                <button type="button" class="ms-btn bright" id="playBtn">Play</button>
+                <button type="button" class="ms-btn" id="pauseBtn">Pause</button>
+              </div>
+            </div>
+            <audio id="msAudio" src="jump.mp3" preload="metadata"></audio>
+          </div>
+        </div>
+
+        <div class="ms-box" id="about">
+          <div class="ms-box-hd">Kyrin's Blurbs</div>
+          <div class="ms-box-bd">
+            <div class="blurbs-sub">About Me:</div>
+            <p class="blurbs-text">
+              Building custom Linux environments, resurrecting old hardware, experimenting with audio and retro media, and keeping personal pages fast without heavy frameworks.
+            </p>
+            <div class="blurbs-sub">Who I Like to Meet:</div>
+            <p class="blurbs-text" style="margin-bottom:0;">
+              People into retro tech, Linux/BSD tinkering, rhythm/retro games, music production, and chaotic internet nostalgia.
+            </p>
+          </div>
+        </div>
+
+        <div class="ms-box" id="friends">
+          <div class="ms-box-hd alt">Kyrin's Friend Space</div>
+          <div class="ms-box-bd">
+            <div class="friends-count">Kyrin has 3 Friends.</div>
+            <div class="friends-grid">
+              <div class="friend-card">
+                <div class="friend-name">Raine</div>
+                <img src="raine.jpg" alt="Raine">
+              </div>
+              <div class="friend-card">
+                <div class="friend-name">Sheldone</div>
+                <img src="kye.jpg" alt="Sheldone">
+              </div>
+              <div class="friend-card">
+                <div class="friend-name">Alesha</div>
+                <img src="alesha.jpg" alt="Alesha">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ms-box" id="comments">
+          <div class="ms-box-hd">Kyrin's Friends Comments</div>
+          <div class="ms-box-bd">
+            <div id="commentsList">
+              <div class="comment-item">
+                <div class="comment-hd">Kyrin &bull; 03:00 AM</div>
+                <div>"subscribe to my youtube... @kyrinthecutest"</div>
+              </div>
+              <div class="comment-item">
+                <div class="comment-hd">Kyrin &bull; 16:30 PM</div>
+                <div>"Linux will take over the world mark my words"</div>
+              </div>
+            </div>
+
+            <form class="comment-form" id="commentForm">
+              <input type="text" class="comment-input" id="commentInput" placeholder="Leave a comment on this session..." autocomplete="off">
+              <button type="submit" class="ms-btn bright">Post Comment</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kyrin_myspace_state_v2";
+    const defaultState = {
+      isFavorite: false,
+      isBlocked: false,
+      rank: "",
+      directMessages: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    const state = loadState();
+
+    const btnSendMsg = document.getElementById("btnSendMsg");
+    const linkDiscord = document.getElementById("linkDiscord");
+    const linkEmail = document.getElementById("linkEmail");
+    const btnAddFav = document.getElementById("btnAddFav");
+    const btnBlock = document.getElementById("btnBlock");
+    const btnRank = document.getElementById("btnRank");
+    const contactStatus = document.getElementById("contactStatus");
+    const onlineBadge = document.getElementById("onlineBadge");
+
+    const panelSendMsg = document.getElementById("panelSendMsg");
+    const panelRank = document.getElementById("panelRank");
+
+    const directMsgForm = document.getElementById("directMsgForm");
+    const directMsgInput = document.getElementById("directMsgInput");
+    const directMsgLog = document.getElementById("directMsgLog");
+
+    const rankSelect = document.getElementById("rankSelect");
+    const saveRankBtn = document.getElementById("saveRankBtn");
+    const rankDisplay = document.getElementById("rankDisplay");
+
+    function openPanel(panelToOpen) {
+      [panelSendMsg, panelRank].forEach((panel) => {
+        panel.classList.toggle("open", panel === panelToOpen);
+      });
+    }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.getAttribute("data-close"));
+        if (target) target.classList.remove("open");
+      });
+    });
+
+    function renderDirectMessages() {
+      directMsgLog.innerHTML = "";
+      if (!state.directMessages.length) {
+        const empty = document.createElement("div");
+        empty.className = "msg-entry";
+        empty.style.color = "#8ea9cc";
+        empty.textContent = "No messages sent in this browser yet.";
+        directMsgLog.appendChild(empty);
+        return;
+      }
+      state.directMessages.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "msg-entry";
+        const strong = document.createElement("strong");
+        strong.textContent = `Sent (${m.time}): `;
+        div.appendChild(strong);
+        div.appendChild(document.createTextNode(m.text));
+        directMsgLog.appendChild(div);
+      });
+    }
+
+    function syncUI() {
+      btnAddFav.textContent = state.isFavorite ? "★ Favorited" : "Add to Favorites";
+      btnAddFav.classList.toggle("active", state.isFavorite);
+
+      btnBlock.textContent = state.isBlocked ? "Blocked ✕" : "Block User";
+      btnBlock.classList.toggle("danger-active", state.isBlocked);
+
+      onlineBadge.textContent = state.isBlocked ? "BLOCKED" : "ONLINE NOW!";
+      onlineBadge.classList.toggle("blocked", state.isBlocked);
+
+      rankSelect.value = state.rank || "";
+      rankDisplay.textContent = state.rank ? `Rank: ${state.rank} / 10` : "Unranked";
+      btnRank.textContent = state.rank ? `Rank User (${state.rank}/10)` : "Rank User";
+      btnRank.classList.toggle("active", Boolean(state.rank));
+
+      renderDirectMessages();
+    }
+
+    btnSendMsg.addEventListener("click", () => {
+      if (state.isBlocked) {
+        contactStatus.textContent = "User is blocked. Unblock first to send messages.";
+        return;
+      }
+      openPanel(panelSendMsg);
+      directMsgInput.focus();
+      contactStatus.textContent = "Message composer opened.";
+    });
+
+    linkDiscord.addEventListener("click", () => {
+      contactStatus.textContent = "Opening Discord...";
+    });
+
+    linkEmail.addEventListener("click", () => {
+      contactStatus.textContent = "Opening email client...";
+    });
+
+    btnAddFav.addEventListener("click", () => {
+      state.isFavorite = !state.isFavorite;
+      saveState();
+      syncUI();
+      contactStatus.textContent = state.isFavorite
+        ? "Saved Kyrin to Favorites."
+        : "Removed Kyrin from Favorites.";
+    });
+
+    btnBlock.addEventListener("click", () => {
+      state.isBlocked = !state.isBlocked;
+      if (state.isBlocked) {
+        panelSendMsg.classList.remove("open");
+      }
+      saveState();
+      syncUI();
+      contactStatus.textContent = state.isBlocked
+        ? "Kyrin is now blocked in this browser."
+        : "Kyrin unblocked.";
+    });
+
+    btnRank.addEventListener("click", () => {
+      openPanel(panelRank);
+      contactStatus.textContent = "Rank selector opened.";
+    });
+
+    saveRankBtn.addEventListener("click", () => {
+      state.rank = rankSelect.value;
+      saveState();
+      syncUI();
+      contactStatus.textContent = state.rank
+        ? `Saved rank ${state.rank}/10 for Kyrin.`
+        : "Cleared rank.";
+    });
+
+    directMsgForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = directMsgInput.value.trim();
+      if (!text) return;
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      state.directMessages.unshift({ text, time: now });
+      saveState();
+      renderDirectMessages();
+      directMsgInput.value = "";
+      contactStatus.textContent = "Message saved to local outbox.";
+    });
+
+    // Music player
+    const msAudio = document.getElementById("msAudio");
+    const playBtn = document.getElementById("playBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+
+    playBtn.addEventListener("click", () => {
+      msAudio.play().catch(() => {});
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      msAudio.pause();
+    });
+
+    // Comments
+    const commentForm = document.getElementById("commentForm");
+    const commentInput = document.getElementById("commentInput");
+    const commentsList = document.getElementById("commentsList");
+
+    commentForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = commentInput.value.trim();
+      if (!text) return;
+
+      const item = document.createElement("div");
+      item.className = "comment-item";
+
+      const hd = document.createElement("div");
+      hd.className = "comment-hd";
+      hd.textContent = "Visitor • Just now";
+
+      const body = document.createElement("div");
+      body.textContent = text;
+
+      item.appendChild(hd);
+      item.appendChild(body);
+      commentsList.appendChild(item);
+      commentInput.value = "";
+    });
+
+    syncUI();
+  </script>
 </body>
 </html>
